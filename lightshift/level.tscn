@@ -1,0 +1,89 @@
+[gd_scene load_steps=14 format=3 uid="uid://qi6l0q2mfoyc"]
+
+[ext_resource type="Script" uid="uid://cvdj7niuy10b2" path="res://level.gd" id="1_f2txt"]
+[ext_resource type="Script" uid="uid://dkird8fuypvss" path="res://emmiter.gd" id="2_1ainy"]
+[ext_resource type="Script" uid="uid://ca4l2bbqlkmds" path="res://mirror.gd" id="3_n6hdu"]
+[ext_resource type="Script" uid="uid://c3wib3gtva8b1" path="res://splitter.gd" id="4_km5ld"]
+[ext_resource type="Script" uid="uid://n58roevlpwuk" path="res://target.gd" id="5_i2t4f"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_f2txt"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_1ainy"]
+normal_texture = SubResource("ImageTexture_f2txt")
+specular_color = Color(0.152941, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f2txt"]
+size = Vector2(22, 25)
+
+[sub_resource type="ImageTexture" id="ImageTexture_1ainy"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_n6hdu"]
+normal_texture = SubResource("ImageTexture_1ainy")
+specular_color = Color(0.932765, 0.497815, 0.31516, 1)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f2txt"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_n6hdu"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_km5ld"]
+normal_texture = SubResource("ImageTexture_n6hdu")
+specular_color = Color(0.0627451, 1, 1, 1)
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_f2txt")
+
+[node name="Emitters" type="Node2D" parent="."]
+
+[node name="Emitter" type="Node2D" parent="Emitters"]
+position = Vector2(21, 168)
+script = ExtResource("2_1ainy")
+color = Color(0.80519, 0.289508, 0.898882, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Emitters/Emitter"]
+scale = Vector2(32, 32)
+texture = SubResource("CanvasTexture_1ainy")
+
+[node name="Mirrors" type="Node2D" parent="." groups=["Mirror"]]
+position = Vector2(260, 252)
+
+[node name="Mirror" type="StaticBody2D" parent="Mirrors" groups=["Mirror"]]
+position = Vector2(-53, -70)
+script = ExtResource("3_n6hdu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mirrors/Mirror"]
+position = Vector2(-1, -2.5)
+shape = SubResource("RectangleShape2D_f2txt")
+
+[node name="Sprite2D" type="Sprite2D" parent="Mirrors/Mirror"]
+position = Vector2(0, -3)
+scale = Vector2(25, 25)
+texture = SubResource("CanvasTexture_n6hdu")
+
+[node name="Splitters" type="Node2D" parent="."]
+position = Vector2(197, 245)
+
+[node name="Splitter" type="StaticBody2D" parent="Splitters" groups=["Splitter"]]
+position = Vector2(-44, -74)
+script = ExtResource("4_km5ld")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Splitters/Splitter"]
+shape = SubResource("CapsuleShape2D_f2txt")
+
+[node name="Sprite2D" type="Sprite2D" parent="Splitters/Splitter"]
+scale = Vector2(20, 20)
+texture = SubResource("CanvasTexture_km5ld")
+
+[node name="Targets" type="Node2D" parent="." groups=["Target"]]
+position = Vector2(239, 39)
+
+[node name="Target" type="StaticBody2D" parent="Targets" groups=["Target"]]
+position = Vector2(91, 166)
+script = ExtResource("5_i2t4f")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Targets/Target"]
+shape = SubResource("CapsuleShape2D_f2txt")
+
+[node name="Visualizer" type="Node2D" parent="."]
+
+[node name="BeamLine" type="Line2D" parent="Visualizer"]
+default_color = Color(0.432911, 0.00240211, 0.7995, 1)
